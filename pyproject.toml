@@ -1,0 +1,133 @@
+# [project] - основной раздел конфигурации проекта
+[project]
+# Имя пакета (будет использоваться при установке через pip)
+name = "aimaker"
+# Версия семантического версионирования (major.minor.patch)
+version = "0.1.0"
+# Краткое описание для PyPI и документации
+description = "AI Model Factory: train, optimize and deploy models"
+# Главный файл документации
+readme = "README.md"
+# Минимальная версия Python - указываем 3.11
+requires-python = ">=3.11"
+# Информация об авторе
+authors = [
+    {name = "Anton S. Gerasimov", email = "gera_box@mail.ru"}
+]
+# Лицензия проекта
+license = {text = "MIT"}
+# Ключевые слова для поиска на PyPI
+keywords = ["ai", "machine-learning", "model-training", "optimization"]
+
+# [project.dependencies] - основные зависимости проекта
+# Эти пакеты будут установлены всегда при установке aimaker
+dependencies = [
+    # Click - современный фреймворк для создания CLI
+    # Позволяет создавать сложные консольные интерфейсы с декораторами
+    "click >=8.1.0",
+    
+    # Pydantic - валидация данных и настройки
+    # Использует аннотации типов для автоматической валидации
+    "pydantic >=2.0.0",
+    
+    # Rich - красивое форматирование вывода в консоль
+    # Таблицы, прогресс-бары, подсветка синтаксиса
+    "rich >=13.0.0",
+    
+    # PyYAML - работа с YAML конфигурационными файлами
+    # YAML более читаемый для конфигов чем JSON
+    "pyyaml >=6.0.0",
+    
+    # python-dotenv - загрузка переменных окружения из .env файлов
+    # Для хранения секретов (API ключи, токены)
+    "python-dotenv >=1.0.0",
+]
+
+# [project.optional-dependencies] - опциональные зависимости
+# Эти пакеты устанавливаются только при явном указании
+[project.optional-dependencies]
+# Группа для тренировки моделей - установка: uv pip install ".[training]"
+training = [
+    # PyTorch - основной фреймворк для глубокого обучения
+    # Тензоры, автоматическое дифференцирование, нейросети
+    "torch >=2.0.0",
+    
+    # Transformers - библиотека от Hugging Face для трансформеров
+    # Предобученные модели (BERT, GPT, T5 и т.д.)
+    "transformers >=4.30.0",
+    
+    # Datasets - управление датасетами для ML
+    # Загрузка, кэширование, предобработка данных
+    "datasets >=2.14.0",
+    
+    # Accelerate - распределённое обучение
+    # Автоматическая работа с несколькими GPU
+    "accelerate >=0.24.0",
+    
+    # PEFT - Parameter-Efficient Fine-Tuning
+    # Методы дообучения с малым числом параметров (LoRA, QLoRA)
+    "peft >=0.8.0",
+]
+
+# Группа для оптимизации моделей (embedded фокус!)
+optimization = [
+    # ONNX Runtime - выполнение моделей в формате ONNX
+    # Кроссплатформенность, оптимизация под разные железяки
+    "onnxruntime >=1.15.0",
+    
+    # ONNX - формат обмена моделями между фреймворками
+    # Конвертация PyTorch/TensorFlow → ONNX
+    "onnx >=1.14.0",
+]
+
+# Группа для разработки - установка: uv pip install ".[dev]"
+dev = [
+    # Pytest - фреймворк для тестирования
+    "pytest >=7.3.0",
+    
+    # Black - автоматическое форматирование кода
+    # Единый стиль для всего проекта
+    "black >=23.3.0",
+    
+    # Ruff - очень быстрый линтер и форматтер
+    # Проверка стиля кода, поиск ошибок
+    "ruff >=0.1.0",
+    
+    # Mypy - статическая проверка типов
+    # Находит ошибки до запуска программы
+    "mypy >=1.3.0",
+]
+
+# [project.scripts] - точка входа для CLI
+# После установки пакета команда 'aimaker' будет доступна в терминале
+[project.scripts]
+aimaker = "aimaker.cli:main"
+
+# [build-system] - система сборки пакета
+[build-system]
+requires = ["hatchling"]  # Современная система сборки
+build-backend = "hatchling.build"
+
+# [tool.ruff] - конфигурация линтера
+[tool.ruff]
+target-version = "py311"  # Целевая версия Python
+line-length = 88  # Длина строки для форматирования
+select = [  # Какие проверки включаем
+    "E",  # Pycodestyle errors
+    "W",  # Pycodestyle warnings
+    "F",  # Pyflakes
+    "I",  # Import sorting (isort)
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
+]
+
+# [tool.black] - конфигурация форматтера
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+# [tool.mypy] - конфигурация проверки типов
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true  # Предупреждать о возвращении Any
+warn_unused_configs = true  # Предупреждать о неиспользуемых конфигах
